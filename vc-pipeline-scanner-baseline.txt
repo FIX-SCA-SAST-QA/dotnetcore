@@ -21,7 +21,6 @@ Analyzed 2 modules.
 ===================
 app.Views.dll
 app.dll
-
 ===================
 Analyzed 72 issues.
 ===================
