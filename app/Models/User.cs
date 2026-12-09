@@ -18,7 +18,7 @@ namespace Verademo.Models
 
         public static User Create(string userName, string blabName, string realName, bool isAdmin = false)
         {
-            var password = Md5Hash(userName);
+            var password = Sha256Hash(userName);
             var createdAt = DateTime.Now;
 
             return new User(userName, password, createdAt, null, blabName, realName, isAdmin);
@@ -41,7 +41,7 @@ namespace Verademo.Models
             IsAdmin = isAdmin;
         }
 
-        protected static string Md5Hash(string input)
+        protected static string Sha256Hash(string input)
         {
             var sb = new StringBuilder();
             if (string.IsNullOrEmpty(input))
@@ -49,9 +49,9 @@ namespace Verademo.Models
                 return sb.ToString();
             }
 
-            using (MD5 md5 = MD5.Create())
+            using (SHA256 sha256 = SHA256.Create())
             {
-                var retVal = md5.ComputeHash(Encoding.ASCII.GetBytes(input));
+                var retVal = sha256.ComputeHash(Encoding.ASCII.GetBytes(input));
 
                 foreach (var t in retVal)
                 {
