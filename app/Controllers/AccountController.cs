@@ -525,7 +525,7 @@ namespace Verademo.Controllers
             }
 
             // Use the user class to get the hashed password.
-            user.Password = Md5Hash(user.Password);
+            user.Password = Sha256Hash(user.Password);
             user.CreatedAt = DateTime.Now;
             
             using (var dbContext = new ApplicationDbContext())
